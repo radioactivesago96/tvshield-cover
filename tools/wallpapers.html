@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>TVShield Cover wallpapers</title>
+<style>
+body{margin:0;background:#05060a;font-family:Arial,sans-serif;color:#cfd6e6}
+.grid{display:grid;grid-template-columns:480px 480px 480px 480px;width:1920px}
+.cell{position:relative;width:480px;height:310px}
+.cell h3{margin:0;height:40px;line-height:40px;padding-left:12px;font-size:20px;font-weight:500}
+.frame{position:absolute;top:40px;left:0;width:480px;height:270px;overflow:hidden}
+iframe{width:1920px;height:1080px;border:0;transform:scale(.25);transform-origin:0 0}
+</style></head><body>
+<div class="grid" id="grid"></div>
+<script>
+var NAMES=['Misty Mountains','Pine Forest','Moonlit Lake','Golden Hills','Aurora','Midnight','Sunset','Ocean','Ember','Mono'];
+function key(w, type, code){ var e = new Event(type, {bubbles:true, cancelable:true}); e.keyCode = code; w.document.dispatchEvent(e); }
+function press(w, code){ key(w,'keydown',code); key(w,'keyup',code); }
+var g=document.getElementById('grid');
+NAMES.forEach(function(n,i){
+  var tag = i < 4 ? ' (nature)' : '';
+  g.insertAdjacentHTML('beforeend','<div class="cell"><h3>'+(i+1)+'. '+n+tag+'</h3><div class="frame"><iframe id="w'+i+'" src="../app/index.html"></iframe></div></div>');
+  var f=document.getElementById('w'+i);
+  f.addEventListener('load',function(){ setTimeout(function(){
+    var w=f.contentWindow;
+    key(w,'keydown',13); setTimeout(function(){ key(w,'keyup',13); for(var k=0;k<i;k++) press(w,39); press(w,461); },900);
+  },3200); });
+});
+</script></body></html>

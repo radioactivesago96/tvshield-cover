@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TVShield Cover</title>
+<meta name="viewport" content="width=1920, height=1080">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" class="wp-mountains">
+  <div class="shade"></div>
+
+  <div id="clock">
+    <div id="greeting"></div>
+    <div id="time"></div>
+    <div id="date"></div>
+  </div>
+
+  <div id="tile">
+    <div class="card focus">
+      <svg class="yt" viewBox="0 0 160 112" aria-hidden="true">
+        <rect width="160" height="112" rx="30" fill="#ff1f1f"/>
+        <path d="M65 30 L113 56 L65 82 Z" fill="#ffffff"/>
+      </svg>
+    </div>
+    <div class="label">YouTube</div>
+    <div id="msg"></div>
+  </div>
+
+  <div id="hint">
+    <span><b>OK</b> Open</span><span><b>Hold OK</b> Customize</span><span><b>Back</b> Quit</span>
+  </div>
+
+  <div id="settings" hidden>
+    <h2>Customize</h2>
+    <div class="row" id="row0"><span>Wallpaper</span><b id="v0"></b></div>
+    <div class="row" id="row1"><span>Clock</span><b id="v1"></b></div>
+    <p>Up / Down &nbsp;choose &nbsp;&nbsp; Left / Right &nbsp;change &nbsp;&nbsp; Back &nbsp;done</p>
+  </div>
+
+  <div id="dialog" hidden>
+    <div class="box">
+      <h2>Quit TVShield Cover?</h2>
+      <p>You will go to the LG home screen.</p>
+      <div class="buttons">
+        <span class="btn" id="btnStay">Stay</span>
+        <span class="btn" id="btnQuit">Quit</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="splash" class="wp-mountains">
+    <div class="shade"></div>
+    <div class="mark">
+      <svg viewBox="0 0 120 124" aria-hidden="true">
+        <path d="M60 8 L108 26 V62 C108 92 84 108 60 116 C36 108 12 92 12 62 V26 Z" fill="rgba(255,255,255,.10)" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M49 42 L79 62 L49 82 Z" fill="#fff"/>
+      </svg>
+      <div class="name">TVShield</div>
+      <div class="tag">Ad-free cover</div>
+    </div>
+  </div>
+</div>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

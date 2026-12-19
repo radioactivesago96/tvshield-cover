@@ -1,0 +1,8 @@
+Bundled fonts
+
+Outfit (outfit-*.woff2) - Copyright The Outfit Project Authors
+Inter  (inter-*.woff2)  - Copyright The Inter Project Authors
+
+Both are licensed under the SIL Open Font License, Version 1.1.
+Full license text and FAQ: https://openfontlicense.org
+Source of these files: the Fontsource project (https://fontsource.org), latin subset.

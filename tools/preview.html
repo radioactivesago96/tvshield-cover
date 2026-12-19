@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>TVShield Cover preview</title>
+<style>
+body{margin:0;background:#05060a;font-family:Arial,sans-serif;color:#cfd6e6}
+.grid{display:grid;grid-template-columns:960px 960px;width:1920px}
+.cell{position:relative;width:960px;height:580px}
+.cell h3{margin:0;height:40px;line-height:40px;padding-left:16px;font-size:20px;font-weight:500}
+.frame{position:absolute;top:40px;left:0;width:960px;height:540px;overflow:hidden}
+iframe{width:1920px;height:1080px;border:0;transform:scale(.5);transform-origin:0 0}
+</style></head><body>
+<div class="grid">
+ <div class="cell"><h3>1. Splash art (about 2 seconds, any button skips it)</h3><div class="frame"><img src="../app/splash.png" width="960" height="540"></div></div>
+ <div class="cell"><h3>2. Cover: YouTube only, press OK</h3><div class="frame"><iframe id="f2" src="../app/index.html"></iframe></div></div>
+ <div class="cell"><h3>3. Customize (hold OK): Misty Mountains, 12-hour</h3><div class="frame"><iframe id="f3" src="../app/index.html"></iframe></div></div>
+ <div class="cell"><h3>4. Back on the cover: quit dialog (Stay is selected)</h3><div class="frame"><iframe id="f4" src="../app/index.html"></iframe></div></div>
+</div>
+<script>
+function key(w, type, code){ var e = new Event(type, {bubbles:true, cancelable:true}); e.keyCode = code; w.document.dispatchEvent(e); }
+function press(w, code){ key(w,'keydown',code); key(w,'keyup',code); }
+var BACK=461, OK=13;
+function ready(id, fn, wait){ var f=document.getElementById(id); f.addEventListener('load', function(){ setTimeout(function(){ fn(f.contentWindow); }, wait); }); }
+var AFTER_SPLASH = 3200; // splash is 2s + 0.7s fade
+// frame 1 is left alone: it stays on the splash
+ready('f3', function(w){ key(w,'keydown',OK); setTimeout(function(){ key(w,'keyup',OK); }, 900); }, AFTER_SPLASH);
+ready('f4', function(w){ press(w, BACK); }, AFTER_SPLASH);
+</script></body></html>

@@ -1,0 +1,90 @@
+@font-face { font-family: "Outfit"; font-weight: 200; src: url("fonts/outfit-200.woff2") format("woff2"); }
+@font-face { font-family: "Outfit"; font-weight: 300; src: url("fonts/outfit-300.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400; src: url("fonts/inter-400.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; src: url("fonts/inter-500.woff2") format("woff2"); }
+
+html, body { margin: 0; padding: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+body { font-family: "Inter", "LG Smart UI", Arial, sans-serif; color: #fff; cursor: none; }
+[hidden] { display: none !important; }
+
+#app { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+/* ---------- nature wallpapers (SVG art bundled in wallpapers/) ---------- */
+.wp-mountains { background: #0b0e1d url(wallpapers/mountains.svg) 0 0 / 1920px 1080px no-repeat; }
+.wp-forest    { background: #050f13 url(wallpapers/forest.svg) 0 0 / 1920px 1080px no-repeat; }
+.wp-lake      { background: #040813 url(wallpapers/lake.svg) 0 0 / 1920px 1080px no-repeat; }
+.wp-hills     { background: #1c1428 url(wallpapers/hills.svg) 0 0 / 1920px 1080px no-repeat; }
+
+/* ---------- abstract wallpapers (layered soft glows) ---------- */
+.wp-aurora   { background:
+  radial-gradient(ellipse 900px 600px at 18% 22%, rgba(60, 225, 200, .42), transparent 70%),
+  radial-gradient(ellipse 1000px 650px at 82% 28%, rgba(150, 95, 255, .48), transparent 70%),
+  radial-gradient(ellipse 1300px 560px at 50% 105%, rgba(40, 120, 255, .40), transparent 70%), #070b1a; }
+.wp-midnight { background:
+  radial-gradient(ellipse 800px 800px at 78% 12%, rgba(120, 150, 255, .35), transparent 70%),
+  radial-gradient(ellipse 1400px 700px at 20% 110%, rgba(50, 70, 170, .45), transparent 70%), #080c1c; }
+.wp-sunset   { background:
+  radial-gradient(ellipse 1300px 700px at 50% 112%, rgba(255, 150, 70, .62), transparent 70%),
+  radial-gradient(ellipse 1000px 650px at 85% 25%, rgba(225, 70, 130, .42), transparent 70%),
+  radial-gradient(ellipse 900px 600px at 12% 20%, rgba(110, 60, 190, .45), transparent 70%), #1a0f2a; }
+.wp-ocean    { background:
+  radial-gradient(ellipse 1200px 650px at 30% 110%, rgba(30, 190, 190, .50), transparent 70%),
+  radial-gradient(ellipse 1000px 700px at 85% 20%, rgba(40, 110, 220, .45), transparent 70%), #04121f; }
+.wp-ember    { background:
+  radial-gradient(ellipse 1200px 650px at 70% 112%, rgba(255, 90, 40, .52), transparent 70%),
+  radial-gradient(ellipse 900px 600px at 15% 25%, rgba(190, 40, 70, .38), transparent 70%), #150808; }
+.wp-mono     { background:
+  radial-gradient(ellipse 1100px 700px at 70% 20%, rgba(190, 200, 215, .20), transparent 70%),
+  radial-gradient(ellipse 1300px 600px at 25% 110%, rgba(140, 150, 165, .22), transparent 70%), #0d0f12; }
+
+.shade { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+  background: radial-gradient(ellipse 1500px 950px at 50% 45%, transparent 45%, rgba(0, 0, 0, .45) 100%); }
+
+/* ---------- clock ---------- */
+#clock { position: absolute; left: 0; top: 100px; width: 1920px; text-align: center; text-shadow: 0 4px 40px rgba(0, 0, 0, .35); }
+#greeting { font-size: 28px; font-weight: 500; letter-spacing: 12px; text-transform: uppercase; opacity: .7; }
+#time { font-family: "Outfit", "Inter", Arial, sans-serif; font-weight: 200; font-size: 250px; line-height: 1.05; letter-spacing: 4px; margin-top: 6px; }
+#date { font-family: "Outfit", "Inter", Arial, sans-serif; font-weight: 300; font-size: 46px; letter-spacing: 3px; opacity: .85; margin-top: 2px; }
+
+/* ---------- YouTube tile ---------- */
+#tile { position: absolute; left: 0; top: 590px; width: 1920px; text-align: center; }
+.card { display: inline-block; width: 300px; height: 230px; border-radius: 44px; box-sizing: border-box;
+  padding-top: 62px; background: rgba(255, 255, 255, .10); border: 4px solid rgba(255, 255, 255, .12); }
+.card.focus { border-color: #fff; background: rgba(255, 255, 255, .20);
+  box-shadow: 0 0 0 10px rgba(255, 255, 255, .10), 0 30px 80px rgba(0, 0, 0, .45); }
+.yt { width: 150px; height: 105px; }
+.label { font-family: "Outfit", "Inter", Arial, sans-serif; font-weight: 300; font-size: 48px; letter-spacing: 3px; margin-top: 26px; }
+#msg { height: 40px; margin-top: 14px; font-size: 28px; color: #ffd0d0; }
+
+#hint { text-shadow: 0 2px 16px rgba(0, 0, 0, .6); position: absolute; left: 0; bottom: 56px; width: 1920px; text-align: center; font-size: 26px; opacity: .62; }
+#hint span { display: inline-block; margin: 0 34px; }
+#hint b { font-weight: 500; padding: 4px 14px; margin-right: 12px; border-radius: 10px; background: rgba(255, 255, 255, .16); }
+
+/* ---------- settings ---------- */
+#settings { position: absolute; left: 50%; top: 70%; width: 940px; margin-left: -470px; margin-top: -250px;
+  padding: 44px 56px; box-sizing: border-box; background: rgba(6, 8, 16, .72); border: 2px solid rgba(255, 255, 255, .10); border-radius: 32px; }
+#settings h2 { margin: 0 0 26px; font-family: "Outfit", "Inter", Arial, sans-serif; font-size: 54px; font-weight: 300; letter-spacing: 3px; }
+#settings p { margin: 28px 0 0; font-size: 26px; opacity: .6; text-align: center; }
+.row { display: flex; justify-content: space-between; align-items: center; padding: 24px 30px; margin: 10px 0;
+  font-size: 38px; border-radius: 18px; border: 4px solid transparent; }
+.row b { font-weight: 500; text-transform: capitalize; }
+.row.focus { border-color: #fff; background: rgba(255, 255, 255, .15); }
+
+/* ---------- quit dialog ---------- */
+#dialog { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: rgba(0, 0, 0, .62); }
+#dialog .box { position: absolute; left: 50%; top: 50%; width: 900px; margin-left: -450px; margin-top: -210px;
+  padding: 50px; box-sizing: border-box; text-align: center; background: #11141d; border: 2px solid rgba(255, 255, 255, .10); border-radius: 32px; }
+#dialog h2 { margin: 0; font-family: "Outfit", "Inter", Arial, sans-serif; font-size: 56px; font-weight: 300; letter-spacing: 2px; }
+#dialog p { font-size: 30px; opacity: .65; margin: 20px 0 40px; }
+.buttons { display: block; }
+.btn { display: inline-block; width: 280px; margin: 0 16px; padding: 22px 0; font-size: 38px; border-radius: 18px;
+  border: 4px solid transparent; background: rgba(255, 255, 255, .08); }
+.btn.focus { border-color: #fff; background: rgba(255, 255, 255, .22); }
+
+/* ---------- splash art ---------- */
+#splash { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 1; transition: opacity .7s ease; }
+#splash.gone { opacity: 0; pointer-events: none; }
+.mark { position: absolute; left: 0; top: 300px; width: 1920px; text-align: center; text-shadow: 0 4px 40px rgba(0, 0, 0, .4); }
+.mark svg { width: 190px; height: 196px; }
+.mark .name { font-family: "Outfit", "Inter", Arial, sans-serif; font-weight: 200; font-size: 170px; line-height: 1.1; letter-spacing: 12px; margin-top: 14px; }
+.mark .tag { font-size: 30px; font-weight: 500; letter-spacing: 14px; text-transform: uppercase; opacity: .72; margin-top: 8px; }
